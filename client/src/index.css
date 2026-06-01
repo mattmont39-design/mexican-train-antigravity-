@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+  --felt-green-light: #0d7936;
+  --felt-green-mid: #075e27;
+  --felt-green-dark: #033614;
+  --wood-dark: #22120b;
+  --wood-light: #3d2314;
+  --wood-gold: #c29547;
+  --leather-black: #110d0c;
+  --gold-accent: #e5b842;
+  --gold-glow: rgba(229, 184, 66, 0.4);
+  --glass-bg: rgba(15, 30, 20, 0.7);
+  --glass-border: rgba(229, 184, 66, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #0c0806;
+  color: #f5eedc;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-accent);
+  border-radius: 3px;
+}
+
+/* Ambient Casino Lighting */
+.casino-ambient-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(229, 184, 66, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(7, 94, 39, 0.2) 0%, transparent 70%),
+    #090504;
+  z-index: 0;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Wood trim & headers */
+.wood-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--gold-accent);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 10px rgba(229, 184, 66, 0.4);
+}
+
+/* Interactive Buttons */
+.casino-btn {
+  background: linear-gradient(135deg, var(--wood-light) 0%, var(--wood-dark) 100%);
+  border: 1px solid var(--gold-accent);
+  color: var(--gold-accent);
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.casino-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4), 0 0 15px var(--gold-glow);
+  background: linear-gradient(135deg, #4f2d1a 0%, #2f190f 100%);
+  color: #fff;
+}
+
+.casino-btn:active {
+  transform: translateY(1px);
+}
+
+.casino-btn-gold {
+  background: linear-gradient(135deg, #e5b842 0%, #a8811e 100%);
+  color: #110d0c;
+  border: 1px solid #fff;
+}
+.casino-btn-gold:hover {
+  background: linear-gradient(135deg, #f0ca60 0%, #c4992d 100%);
+  box-shadow: 0 6px 12px rgba(229, 184, 66, 0.4), 0 0 20px rgba(229, 184, 66, 0.6);
+  color: #110d0c;
+}
+
+/* Immersive Felt Casino Table Container */
+.casino-table-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  perspective: 1200px; /* Crucial for POV perspective layout */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.casino-table-felt {
+  position: relative;
+  width: 95vw;
+  height: 82vh;
+  margin-top: -5vh;
+  border-radius: 50% 50% 10% 10% / 40% 40% 10% 10%; /* Curved Blackjack shape */
+  background: radial-gradient(circle at 50% 40%, var(--felt-green-light) 0%, var(--felt-green-mid) 60%, var(--felt-green-dark) 100%);
+  transform: rotateX(24deg); /* Tilt backwards to create POV card table feel */
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.8),
+    inset 0 0 80px rgba(0,0,0,0.7);
+  border: 22px solid var(--wood-dark); /* Wood border outer ring */
+  outline: 4px solid var(--gold-accent); /* Inner Gold trim */
+  outline-offset: -22px;
+  overflow: hidden;
+}
+
+/* Felt grain masking effect */
+.casino-table-felt::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 3D Hand layout at POV foreground */
+.player-hand-container {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 10px 40px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%);
+  border-radius: 20px;
+  width: auto;
+  max-width: 90vw;
+  min-height: 140px;
+}
+
+/* Domino Tile styling - 3D card layout */
+.domino-tile {
+  position: relative;
+  width: 50px;
+  height: 95px;
+  background: linear-gradient(135deg, #fbfaf5 0%, #e9e5d9 100%);
+  border-radius: 6px;
+  box-shadow: 
+    0 4px 8px rgba(0,0,0,0.4),
+    inset 0 1px 2px #fff,
+    inset 0 -3px 0 #cfcbbd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-style: preserve-3d;
+  transform: rotateX(-12deg); /* Constant tilt in hand */
+  margin: 0 4px;
+}
+
+/* Backing styles are managed dynamically in DominoTile.jsx */
+
+/* Hover effect: lifts, enlarges, aligns forward */
+.domino-tile:hover {
+  transform: translateY(-24px) scale(1.18) rotateX(0deg);
+  box-shadow: 
+    0 15px 30px rgba(0,0,0,0.6),
+    0 0 12px rgba(229, 184, 66, 0.5);
+  z-index: 100;
+}
+
+.domino-tile.selected {
+  transform: translateY(-35px) scale(1.18) rotateX(0deg);
+  box-shadow: 
+    0 15px 30px rgba(0,0,0,0.6),
+    0 0 20px rgba(229, 184, 66, 0.9);
+  outline: 2px solid var(--gold-accent);
+  z-index: 100;
+}
+
+/* Middle divider */
+.domino-divider {
+  width: 85%;
+  height: 2px;
+  background-color: #534e40;
+  border-radius: 1px;
+  margin: 2px 0;
+  position: relative;
+}
+
+.domino-divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background-color: var(--gold-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 2px #000;
+}
+
+/* Pips rendering grids */
+.domino-half {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  justify-items: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Precise dots styling based on index */
+.pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2c2921;
+  box-shadow: inset 1px 1px 1px rgba(0,0,0,0.5);
+  transition: background-color 0.3s;
+}
+
+/* Valid placement highlight */
+.train-hub-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 10px rgba(229, 184, 66, 0.4);
+    border-color: rgba(229, 184, 66, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(229, 184, 66, 0.9);
+    border-color: rgba(229, 184, 66, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(229, 184, 66, 0.4);
+    border-color: rgba(229, 184, 66, 0.4);
+  }
+}
+
+/* Soft Shake Animation for Invalid Play */
+.shake-animation {
+  animation: soft-shake 0.4s ease-in-out;
+}
+
+@keyframes soft-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Radial seating positioning */
+.opponent-seat {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: all 0.5s ease-in-out;
+}
+
+/* Deal animation */
+@keyframes deal-card {
+  from {
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    opacity: 0;
+    left: 50%;
+    top: 40%;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.deal-tile {
+  animation: deal-card 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
